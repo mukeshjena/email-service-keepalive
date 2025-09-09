@@ -1,0 +1,15 @@
+name: Keep Email Service Alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *" # runs every 10 minutes
+  workflow_dispatch: # allows manual trigger from Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render service health endpoint
+        run: |
+          echo "Pinging Email Service..."
+          curl -s -o /dev/null https://email.p2msolutions.com/api/email/health || echo "❌ Failed to ping service"
